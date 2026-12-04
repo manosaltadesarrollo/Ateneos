@@ -260,6 +260,15 @@ nav.tab button#navAdmin.on,nav.tab button#navAdmin{color:var(--acc2)}
 .meetbtn.big img{width:24px;height:24px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF4D5E;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 #FF4D5E99;animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px #FF4D5E00}100%{box-shadow:0 0 0 0 #FF4D5E00}}
+.st.r{background:#2E8B5E22;color:#2E7D5A}
+.hero.done{background:linear-gradient(160deg,#5C6370,#7D8593 60%,#9AA1AC)!important;box-shadow:0 10px 26px #3a3f4a33}
+.hero.done .st{color:#2E7D5A!important}
+.donebox{margin-top:14px;border-radius:16px;padding:14px;background:#ffffff26;border:1px solid #ffffff50}
+.donebox b{display:block;font-size:16px}
+.donebox span{display:block;font-size:13.5px;opacity:.92}
+.at.done{background:#F4F5F7;border-color:#DADDE3}
+.at.done .d{background:#E8EBEF;color:#6B7280;border-color:#DADDE3}
+.at.done h4{color:#4B5563}
 /* nav */
 nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FFFFFF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(62px + env(safe-area-inset-bottom))}
 nav.tab .wrap{display:flex;justify-content:space-around;padding:0}
@@ -295,7 +304,7 @@ nav.tab button.on{color:var(--acc)}
     <button class="btn full" style="margin-top:18px" id="lgBtn">Entrar</button>
     <div class="note" id="lgMsg"></div>
     <a href="https://www.cirugiademanosalta.com" target="_blank" rel="noopener" style="display:block;margin-top:26px;font-size:13px;color:var(--mut);text-decoration:none">Una iniciativa de <b style="color:var(--tx)">Dr. Fernando Juarez Cesca</b><br><span style="color:var(--acc2);font-weight:700">cirugiademanosalta.com ↗</span></a>
-    <div class="note" style="margin-top:14px;opacity:.6">Versión 13</div>
+    <div class="note" style="margin-top:14px;opacity:.6">Versión 14</div>
   </div>
 </div>
 
@@ -338,7 +347,7 @@ nav.tab button.on{color:var(--acc)}
           <a href="mailto:cirugiademanosalta@gmail.com"><img src="data:image/png;base64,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" alt=""><span>cirugiademanosalta@gmail.com</span></a>
         </div></div>
     </div>
-    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 13</div>
+    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 14</div>
   </section>
 
   <!-- FECHAS -->
@@ -349,7 +358,7 @@ nav.tab button.on{color:var(--acc)}
     <div class="grid" id="atList" style="margin-top:14px"></div>
     <button class="btn sec full" style="margin-top:14px" id="btnOtra">＋ Proponer otra fecha</button>
     <button class="btn sec full" style="margin-top:10px" id="btnAdm">🔒 Acceso administrador</button>
-    <details style="margin-top:18px"><summary class="meta" style="cursor:pointer">Ateneos anteriores</summary><div class="grid" id="atPast" style="margin-top:10px"></div></details>
+    <details style="margin-top:18px"><summary class="meta" style="cursor:pointer;font-weight:700">✓ Ateneos realizados</summary><div class="grid" id="atPast" style="margin-top:10px"></div></details>
   </section>
 
   <!-- ADMIN -->
@@ -629,7 +638,7 @@ const getAt = f => { const L = DB.ateneos.filter(a => D10(a.fecha) === f); const
 const VIVO_MIN = 60; // minutos que el ateneo figura "en curso" con el link de Meet visible
 function nextAteneo(){
   const now = Date.now();
-  const up = DB.ateneos.filter(a => a.estado !== "suspendido" && atDate(a).getTime() + 3 * 36e5 > now).sort((a,b) => atDate(a) - atDate(b));
+  const up = DB.ateneos.filter(a => a.estado !== "suspendido" && atDate(a).getTime() + VIVO_MIN * 6e4 > now).sort((a,b) => atDate(a) - atDate(b));
   return up.find(a => a.estado === "confirmado" && up[0] && D10(up[0].fecha) === D10(a.fecha)) || up[0] || null;
 }
 
@@ -753,7 +762,9 @@ async function reload(){
 
 /* ---------- render ---------- */
 function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); renderHero(); renderSel(); renderCases(); renderDocs(); renderPart(); renderFechas(); renderBiblio(); renderQuick(); runLocal(); }
-const ST = { confirmado: ["c","Confirmado"], propuesto: ["p","A confirmar"], suspendido: ["s","Suspendido"] };
+const ST = { confirmado: ["c","Confirmado"], propuesto: ["p","A confirmar"], suspendido: ["s","Suspendido"], realizado: ["r","✓ Realizado"] };
+const realizado = a => a && a.estado !== "suspendido" && Date.now() >= atDate(a).getTime() + VIVO_MIN * 6e4;
+const estadoVis = a => realizado(a) ? "realizado" : a.estado;
 function renderHero(){
   const a = curAteneo ? getAt(curAteneo) : null;
   if (!a) {
@@ -767,8 +778,12 @@ function renderHero(){
   const enCurso = a.estado !== "suspendido" && ahora >= t0 && ahora < t0 + VIVO_MIN * 6e4;
   const past = ahora >= t0 + VIVO_MIN * 6e4;
   const hasta = new Date(t0 + VIVO_MIN * 6e4); const hh = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  $("#hero").classList.toggle("done", past && a.estado !== "suspendido");
+  const resumen = past && a.estado !== "suspendido" ? (() => { const L = insc(a), asis = L.filter(x => x.asistio).length;
+    return `<div class="donebox"><b>✓ Este ateneo ya se realizó</b><span>${L.length} inscripto${L.length === 1 ? "" : "s"}${asis ? " · " + asis + " ingresaron por la app" : ""} · ${nCasos} caso${nCasos === 1 ? "" : "s"} discutido${nCasos === 1 ? "" : "s"}</span>
+    ${nextAteneo() && nextAteneo().id !== a.id ? `<button class="btn sm" style="margin-top:10px" data-go="${nextAteneo().fecha}">Ver el próximo ateneo →</button>` : ""}</div>`; })() : "";
   $("#hero").innerHTML = `
-    <div class="row" style="justify-content:space-between"><div class="k">${a.estado === "suspendido" ? "Ateneo" : enCurso ? '<span class="dot"></span>En curso ahora' : isNext ? "Próximo ateneo" : past ? "Ateneo realizado" : "Ateneo"}</div><span class="st ${ST[a.estado][0]}">${ST[a.estado][1]}</span></div>
+    <div class="row" style="justify-content:space-between"><div class="k">${past && a.estado !== "suspendido" ? "Ateneo ya realizado" : a.estado === "suspendido" ? "Ateneo" : enCurso ? '<span class="dot"></span>En curso ahora' : isNext ? "Próximo ateneo" : past ? "Ateneo realizado" : "Ateneo"}</div><span class="st ${ST[estadoVis(a)][0]}">${ST[estadoVis(a)][1]}</span></div>
     <h1>${fmtLong(a.fecha)}</h1>
     <div class="sub">${esc(a.hora || "")} h${a.lugar ? " · " + esc(a.lugar) : ""} · ${nCasos} caso${nCasos === 1 ? "" : "s"}${a.tema ? " · " + esc(a.tema) : ""}</div>
     ${a.estado === "suspendido" ? `<div class="note" style="color:var(--red)">No se realiza${a.motivo ? ": " + esc(a.motivo) : ""}.</div>` :
@@ -777,7 +792,7 @@ function renderHero(){
         <div class="note" style="text-align:center;margin-top:8px">Empezó a las ${esc(a.hora || "")} h · el link queda disponible hasta las ${hh(hasta)} h</div></div>` : `<div class="clock" id="clock"></div>
     <div class="timeline"><div class="step ${today() <= mondayBefore(a.fecha) ? "on" : ""}"><small>Cargar casos hasta</small><b>Lunes ${fmt(mondayBefore(a.fecha))}</b></div>
       <div class="step"><small>Discusión</small><b>${fmtDia(a.fecha)}</b></div></div>`}
-    ${a.estado !== "suspendido" && !past ? partBlock(a, enCurso) : ""}
+    ${a.estado !== "suspendido" && !past ? partBlock(a, enCurso) : resumen}
     ${art ? `<a class="art" ${art.url ? `href="${esc(art.url)}" target="_blank" rel="noopener"` : ""}><div class="pdf">${art.tipo === "link" ? "PM" : "PDF"}</div><div style="min-width:0;flex:1"><small>Artículo para discutir</small><b>${esc(art.titulo)}</b><div class="meta">${esc([art.autores, art.revista, art.anio].filter(Boolean).join(" · "))}</div></div></a>
       <button class="btn sec sm" style="margin-top:8px" onclick="openPick('${a.fecha}')">Cambiar artículo</button>` :
       a.estado !== "suspendido" ? `<button class="btn sec sm" style="margin-top:14px" onclick="openPick('${a.fecha}')">＋ Asignar artículo para discutir</button>` : ""}`;
@@ -808,7 +823,7 @@ function tick(){
 function selectableAts(){ return DB.ateneos.filter(a => a.estado !== "suspendido").sort((a,b) => b.fecha.localeCompare(a.fecha)); }
 function renderSel(){
   const all = selectableAts();
-  $("#selAteneo").innerHTML = all.map(a => `<option value="${a.fecha}" ${a.fecha === curAteneo ? "selected" : ""}>${fmtDia(a.fecha)}${a.estado === "propuesto" ? " (a confirmar)" : ""}</option>`).join("") || `<option>Sin fechas</option>`;
+  $("#selAteneo").innerHTML = all.map(a => `<option value="${a.fecha}" ${a.fecha === curAteneo ? "selected" : ""}>${fmtDia(a.fecha)}${realizado(a) ? " (realizado)" : a.estado === "propuesto" ? " (a confirmar)" : ""}</option>`).join("") || `<option>Sin fechas</option>`;
   const up = all.filter(a => a.fecha >= today()).reverse();
   $("#dAten").innerHTML = `<option value="">Ninguno (solo biblioteca)</option>` + all.map(a => `<option value="${a.fecha}">${fmtDia(a.fecha)}</option>`).join("");
   $("#cFecha").innerHTML = up.map(a => `<option value="${a.fecha}">${fmtDia(a.fecha)}${a.estado === "propuesto" ? " (a confirmar)" : ""}</option>`).join("");
@@ -858,15 +873,16 @@ function atCard(a){
   const d = parse(a.fecha), mine = a.votos.includes(session.nombre);
   const art = DB.docs.find(x => x.id === a.articuloId);
   const n = DB.casos.filter(c => D10(c.ateneo) === a.fecha).length;
-  return `<div class="at ${a.estado === "confirmado" ? "conf" : a.estado === "suspendido" ? "susp" : ""}">
+  const hecho = realizado(a);
+  return `<div class="at ${hecho ? "done" : a.estado === "confirmado" ? "conf" : a.estado === "suspendido" ? "susp" : ""}">
     <div class="d"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()]}</small></div>
     <div style="flex:1;min-width:0">
-      <div class="row" style="gap:8px;flex-wrap:wrap"><h4>${esc(a.hora || "")} h${a.tema ? " · " + esc(a.tema) : ""}</h4><span class="st ${ST[a.estado][0]}">${ST[a.estado][1]}</span></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><h4>${esc(a.hora || "")} h${a.tema ? " · " + esc(a.tema) : ""}</h4><span class="st ${ST[estadoVis(a)][0]}">${ST[estadoVis(a)][1]}</span></div>
       <div class="meta">${a.estado === "suspendido" ? esc(a.motivo || "No se realiza") : `${n} caso${n === 1 ? "" : "s"}${art ? " · ★ " + esc(art.titulo.slice(0, 50)) + (art.titulo.length > 50 ? "…" : "") : ""}`}</div>
       ${a.estado !== "suspendido" ? `<div class="meta">🎟 ${insc(a).length} inscripto${insc(a).length === 1 ? "" : "s"}${yaInsc(a) ? " · vos incluido" : ""}${a.meet ? " · Meet listo" : ""}</div>` : ""}
-      <div class="meta">👍 ${a.votos.length} ${a.votos.length === 1 ? "puede" : "pueden"}${a.votos.length ? ": " + esc(a.votos.slice(0, 4).join(", ")) + (a.votos.length > 4 ? "…" : "") : ""}</div>
+      ${hecho ? "" : `<div class="meta">👍 ${a.votos.length} ${a.votos.length === 1 ? "puede" : "pueden"}${a.votos.length ? ": " + esc(a.votos.slice(0, 4).join(", ")) + (a.votos.length > 4 ? "…" : "") : ""}</div>`}
       <div class="acts">
-        ${a.estado !== "suspendido" ? `<button class="btn ${mine ? "" : "sec"} sm" data-vote="${a.id}">${mine ? "✓ Me sirve" : "Me sirve"}</button>` : ""}
+        ${a.estado !== "suspendido" && !hecho ? `<button class="btn ${mine ? "" : "sec"} sm" data-vote="${a.id}">${mine ? "✓ Me sirve" : "Me sirve"}</button>` : ""}
         ${a.estado !== "suspendido" ? `<button class="btn sec sm" data-go="${a.fecha}">Ver</button>` : ""}
         ${isAdmin() ? adminActs(a) : ""}
       </div>
@@ -882,8 +898,9 @@ function adminActs(a){
 }
 function renderFechas(){
   const t = today();
-  const up = DB.ateneos.filter(a => a.fecha >= t).sort((a,b) => a.fecha.localeCompare(b.fecha));
-  const past = DB.ateneos.filter(a => a.fecha < t).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  const yaPaso = a => a.fecha < t || realizado(a);
+  const up = DB.ateneos.filter(a => !yaPaso(a)).sort((a,b) => a.fecha.localeCompare(b.fecha));
+  const past = DB.ateneos.filter(yaPaso).sort((a,b) => b.fecha.localeCompare(a.fecha));
   $("#atList").innerHTML = up.map(atCard).join("") || `<div class="empty-state">No hay fechas próximas. Elegí un jueves de arriba para proponerlo.</div>`;
   $("#atPast").innerHTML = past.map(atCard).join("") || `<div class="meta">Todavía no hay ateneos anteriores.</div>`;
   const sugg = []; let d = parse(nextThursday());
