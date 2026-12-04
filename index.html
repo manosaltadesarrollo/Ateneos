@@ -269,6 +269,19 @@ nav.tab button#navAdmin.on,nav.tab button#navAdmin{color:var(--acc2)}
 .at.done{background:#F4F5F7;border-color:#DADDE3}
 .at.done .d{background:#E8EBEF;color:#6B7280;border-color:#DADDE3}
 .at.done h4{color:#4B5563}
+.ps-h{display:flex;align-items:center;gap:8px;margin:-6px 2px 8px;font-size:13.5px;color:var(--mut)}
+.ps-h b{color:#4B5563}
+.ps-h span{background:#E8EBEF;border-radius:99px;padding:1px 8px;font-size:12px}
+.ps{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ps::-webkit-scrollbar{display:none}
+.pc2{flex:none;display:flex;align-items:center;gap:10px;width:200px;text-align:left;background:#F4F5F7;border:1px solid #DADDE3;border-radius:14px;padding:8px 10px;cursor:pointer;color:inherit}
+.pc2.on{border-color:#7D8593;box-shadow:inset 0 0 0 1px #7D8593}
+.pc2 .pd{width:40px;flex:none;text-align:center;border-radius:10px;background:#E8EBEF;color:#6B7280;padding:3px 0}
+.pc2 .pd small{display:block;font-size:10px;text-transform:uppercase}
+.pc2 .pd b{font-family:var(--serif);font-size:18px;line-height:1.1}
+.pc2 .pt{min-width:0}
+.pc2 .pt b{display:block;font-size:13.5px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc2 .pt span{font-size:12px;color:var(--mut)}
 /* nav */
 nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FFFFFF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(62px + env(safe-area-inset-bottom))}
 nav.tab .wrap{display:flex;justify-content:space-around;padding:0}
@@ -304,7 +317,7 @@ nav.tab button.on{color:var(--acc)}
     <button class="btn full" style="margin-top:18px" id="lgBtn">Entrar</button>
     <div class="note" id="lgMsg"></div>
     <a href="https://www.cirugiademanosalta.com" target="_blank" rel="noopener" style="display:block;margin-top:26px;font-size:13px;color:var(--mut);text-decoration:none">Una iniciativa de <b style="color:var(--tx)">Dr. Fernando Juarez Cesca</b><br><span style="color:var(--acc2);font-weight:700">cirugiademanosalta.com ↗</span></a>
-    <div class="note" style="margin-top:14px;opacity:.6">Versión 14</div>
+    <div class="note" style="margin-top:14px;opacity:.6">Versión 15</div>
   </div>
 </div>
 
@@ -327,6 +340,7 @@ nav.tab button.on{color:var(--acc)}
   <section class="view on" id="v-casos">
     <div id="avisoBar"></div>
     <div class="hero" id="hero"></div>
+    <div id="pastStrip"></div>
     <div class="row" style="justify-content:space-between">
       <h2 class="sec" style="margin:0">Casos <span class="n" id="nCases">0</span></h2>
       <select class="sel" id="selAteneo"></select>
@@ -347,7 +361,7 @@ nav.tab button.on{color:var(--acc)}
           <a href="mailto:cirugiademanosalta@gmail.com"><img src="data:image/png;base64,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" alt=""><span>cirugiademanosalta@gmail.com</span></a>
         </div></div>
     </div>
-    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 14</div>
+    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 15</div>
   </section>
 
   <!-- FECHAS -->
@@ -761,7 +775,7 @@ async function reload(){
 }
 
 /* ---------- render ---------- */
-function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); renderHero(); renderSel(); renderCases(); renderDocs(); renderPart(); renderFechas(); renderBiblio(); renderQuick(); runLocal(); }
+function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); renderHero(); renderPastStrip(); renderSel(); renderCases(); renderDocs(); renderPart(); renderFechas(); renderBiblio(); renderQuick(); runLocal(); }
 const ST = { confirmado: ["c","Confirmado"], propuesto: ["p","A confirmar"], suspendido: ["s","Suspendido"], realizado: ["r","✓ Realizado"] };
 const realizado = a => a && a.estado !== "suspendido" && Date.now() >= atDate(a).getTime() + VIVO_MIN * 6e4;
 const estadoVis = a => realizado(a) ? "realizado" : a.estado;
@@ -821,6 +835,14 @@ function tick(){
     [[d,"días"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("");
 }
 function selectableAts(){ return DB.ateneos.filter(a => a.estado !== "suspendido").sort((a,b) => b.fecha.localeCompare(a.fecha)); }
+function renderPastStrip(){
+  const L = DB.ateneos.filter(a => realizado(a)).sort((a,b) => b.fecha.localeCompare(a.fecha)).slice(0, 10);
+  if (!L.length) { $("#pastStrip").innerHTML = ""; return; }
+  $("#pastStrip").innerHTML = `<div class="ps-h"><b>✓ Ateneos realizados</b><span>${L.length}${L.length === 10 ? "+" : ""}</span></div>
+    <div class="ps">${L.map(a => { const d = parse(a.fecha), n = DB.casos.filter(c => D10(c.ateneo) === a.fecha).length, i = insc(a).length;
+      return `<button class="pc2 ${a.fecha === curAteneo ? "on" : ""}" data-go="${a.fecha}"><div class="pd"><small>${MESES[d.getMonth()]}</small><b>${d.getDate()}</b></div>
+        <div class="pt"><b>${esc(a.tema || "Ateneo")}</b><span>${n} caso${n === 1 ? "" : "s"} · ${i} insc.</span></div></button>`; }).join("")}</div>`;
+}
 function renderSel(){
   const all = selectableAts();
   $("#selAteneo").innerHTML = all.map(a => `<option value="${a.fecha}" ${a.fecha === curAteneo ? "selected" : ""}>${fmtDia(a.fecha)}${realizado(a) ? " (realizado)" : a.estado === "propuesto" ? " (a confirmar)" : ""}</option>`).join("") || `<option>Sin fechas</option>`;
@@ -828,7 +850,7 @@ function renderSel(){
   $("#dAten").innerHTML = `<option value="">Ninguno (solo biblioteca)</option>` + all.map(a => `<option value="${a.fecha}">${fmtDia(a.fecha)}</option>`).join("");
   $("#cFecha").innerHTML = up.map(a => `<option value="${a.fecha}">${fmtDia(a.fecha)}${a.estado === "propuesto" ? " (a confirmar)" : ""}</option>`).join("");
 }
-$("#selAteneo").onchange = e => { curAteneo = e.target.value; renderHero(); renderCases(); renderDocs(); renderPart(); };
+$("#selAteneo").onchange = e => { curAteneo = e.target.value; renderPastStrip(); renderHero(); renderCases(); renderDocs(); renderPart(); };
 
 function imgSrc(im, size = 600){ return im.src || (im.id ? `https://drive.google.com/thumbnail?id=${im.id}&sz=w${size}` : ""); }
 function caseCard(c){
@@ -934,7 +956,7 @@ document.addEventListener("click", async e => {
       await api("deleteAteneo", { id: a.id }); toast("Ateneo eliminado"); await reload(); if (curTab === "admin") loadAdmin();
     }
     if (t.dataset.sug) openAt(null, t.dataset.sug);
-    if (t.dataset.go) { curAteneo = t.dataset.go; renderAll(); goTab("casos"); }
+    if (t.dataset.go) { curAteneo = t.dataset.go; renderAll(); goTab("casos"); window.scrollTo({ top: 0, behavior: "smooth" }); }
   } catch(err){ toast("Error: " + err.message); t.disabled = false; }
 });
 $("#btnOtra").onclick = () => openAt(null, nextThursday());
