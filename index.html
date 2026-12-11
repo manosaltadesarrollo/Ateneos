@@ -256,6 +256,11 @@ nav.tab button#navAdmin.on,nav.tab button#navAdmin{color:var(--acc2)}
 .avbar b{display:block;font-size:15px}
 .avbar span{font-size:13.5px;opacity:.92}
 .live{margin-top:14px}
+.inv{margin-top:14px;padding:12px;border-radius:18px;background:#ffffff1f;border:1px solid #ffffff40}
+.inv small{display:block;color:#FFD9C7;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 8px}
+.inv img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 24px #0004}
+.inv .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inv .btns .btn{flex:1;text-align:center;text-decoration:none;white-space:nowrap}
 .meetbtn.big{display:flex!important;justify-content:center;padding:16px;font-size:17px;border-radius:16px}
 .meetbtn.big img{width:24px;height:24px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF4D5E;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 #FF4D5E99;animation:pulse 1.6s infinite}
@@ -797,6 +802,32 @@ function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); ren
 const ST = { confirmado: ["c","Confirmado"], propuesto: ["p","A confirmar"], suspendido: ["s","Suspendido"], realizado: ["r","✓ Realizado"] };
 const realizado = a => a && a.estado !== "suspendido" && Date.now() >= atDate(a).getTime() + VIVO_MIN * 6e4;
 const estadoVis = a => realizado(a) ? "realizado" : a.estado;
+/* ---------- invitaciones (imagen por fecha de ateneo, archivos en invitaciones/) ---------- */
+const INVITACIONES = {
+  "2026-12-17": { cuadrada: "invitaciones/2026-12-17-cuadrada.jpg", historia: "invitaciones/2026-12-17-historia.jpg", nombre: "invitacion-ateneo-17-dic" }
+};
+const invFiles = {};
+function invBlock(a){
+  const f = D10(a.fecha), inv = INVITACIONES[f]; if (!inv) return "";
+  if (!invFiles[f]) invFiles[f] = fetch(inv.cuadrada).then(r => r.blob()).then(b => new File([b], inv.nombre + ".jpg", { type: b.type || "image/jpeg" })).catch(() => null);
+  return `<div class="inv"><small>Invitación</small>
+    <a href="${inv.cuadrada}" target="_blank" rel="noopener"><img src="${inv.cuadrada}" alt="Invitación al ateneo del ${fmtLong(f)}" loading="lazy"></a>
+    <div class="btns"><button class="btn sm" data-invshare="${f}">Compartir</button>
+      <a class="btn sec sm" href="${inv.cuadrada}" download="${inv.nombre}.jpg">Descargar</a>
+      <a class="btn sec sm" href="${inv.historia}" download="${inv.nombre}-historia.jpg">Para historias</a></div></div>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-invshare]"); if (!b) return;
+  const f = b.dataset.invshare, inv = INVITACIONES[f], a = getAt(f);
+  const text = `Ateneo Grupo M.A.No · ${fmtLong(f)}${a?.hora ? " · " + a.hora + " h" : ""}${a?.meet ? "\n" + a.meet : ""}`;
+  const file = await Promise.race([invFiles[f], new Promise(r => setTimeout(() => r(null), 300))]);
+  try {
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+    if (navigator.share) { await navigator.share({ title: "Invitación al ateneo", text, url: new URL(inv.cuadrada, location.href).href }); return; }
+  } catch(err){ if (err && err.name === "AbortError") return; }
+  const l = document.createElement("a"); l.href = inv.cuadrada; l.download = inv.nombre + ".jpg"; document.body.appendChild(l); l.click(); l.remove(); toast("Imagen descargada");
+});
+
 function renderHero(){
   const a = curAteneo ? getAt(curAteneo) : null;
   if (!a) {
@@ -818,6 +849,7 @@ function renderHero(){
     <div class="row" style="justify-content:space-between"><div class="k">${past && a.estado !== "suspendido" ? "Ateneo ya realizado" : a.estado === "suspendido" ? "Ateneo" : enCurso ? '<span class="dot"></span>En curso ahora' : isNext ? "Próximo ateneo" : past ? "Ateneo realizado" : "Ateneo"}</div><span class="st ${ST[estadoVis(a)][0]}">${ST[estadoVis(a)][1]}</span></div>
     <h1>${fmtLong(a.fecha)}</h1>
     <div class="sub">${esc(a.hora || "")} h${a.lugar ? " · " + esc(a.lugar) : ""} · ${nCasos} caso${nCasos === 1 ? "" : "s"}${a.tema ? " · " + esc(a.tema) : ""}</div>
+    ${a.estado !== "suspendido" && !past ? invBlock(a) : ""}
     ${a.estado === "suspendido" ? `<div class="note" style="color:var(--red)">No se realiza${a.motivo ? ": " + esc(a.motivo) : ""}.</div>` :
       past ? "" : enCurso ? `<div class="live">
         ${a.meet ? `<a class="btn full meetbtn big" href="${esc(a.meet)}" target="_blank" rel="noopener" data-join="${a.id}"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNkE0OTk2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIuNSIgeT0iNi41IiB3aWR0aD0iMTIuNSIgaGVpZ2h0PSIxMSIgcng9IjIuNSIvPjxwYXRoIGQ9Ik0xNSAxMC41bDYtMy41djEwbC02LTMuNXoiLz48L3N2Zz4K" alt="">Entrar al Google Meet ahora</a>` : `<div class="note">El link de Meet todavía no está cargado. Consultá al organizador.</div>`}
