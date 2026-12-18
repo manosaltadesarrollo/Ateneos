@@ -90,8 +90,6 @@ h2.sec .n{font-family:var(--font);font-size:12px;background:var(--card2);color:v
 .btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
 .btn.sm{padding:8px 13px;font-size:14px;border-radius:11px}
 .btn.full{width:100%}
-.sharebtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin:4px 0 14px;padding:11px 16px;border-radius:14px;border:1.5px solid var(--acc2);background:#DA5E2E12;color:var(--acc2);font-weight:800;font-size:15.5px;cursor:pointer}
-.sharebtn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}
 .fab{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:19px;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#FFFFFF;font-size:30px;box-shadow:0 10px 30px #6a499655;cursor:pointer}
 label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
@@ -258,13 +256,6 @@ nav.tab button#navAdmin.on,nav.tab button#navAdmin{color:var(--acc2)}
 .avbar b{display:block;font-size:15px}
 .avbar span{font-size:13.5px;opacity:.92}
 .live{margin-top:14px}
-.inv{margin-top:14px;padding:12px;border-radius:18px;background:#ffffff1f;border:1px solid #ffffff40}
-.inv small{display:block;color:#FFD9C7;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 8px}
-.inv img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 24px #0004}
-.inv .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.inv .btns .btn{flex:1;text-align:center;text-decoration:none;white-space:nowrap}
-.inv.top{margin:6px 0 14px;background:var(--card);border-color:var(--line)}
-.inv.top small{color:var(--acc);font-weight:700}
 .meetbtn.big{display:flex!important;justify-content:center;padding:16px;font-size:17px;border-radius:16px}
 .meetbtn.big img{width:24px;height:24px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF4D5E;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 #FF4D5E99;animation:pulse 1.6s infinite}
@@ -293,6 +284,26 @@ nav.tab button#navAdmin.on,nav.tab button#navAdmin{color:var(--acc2)}
 .pc2 .pt span{font-size:12px;color:var(--mut)}
 .case.isnew{border-color:#DA5E2E80;box-shadow:0 0 0 1px #DA5E2E40,0 6px 18px #DA5E2E1f}
 .newtag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#DA5E2E,#E8893F);padding:2px 9px;border-radius:99px;margin-bottom:4px}
+.fiestas{position:relative;overflow:hidden;margin:0 0 14px;padding:22px 20px 18px;border-radius:22px;color:#fff;background:radial-gradient(circle at 85% 10%,#E8893F55,transparent 45%),linear-gradient(140deg,#3E2468,#6A4996 55%,#DA5E2E);box-shadow:0 12px 30px #6A499640;animation:novIn .6s ease}
+.fiestas .fx{position:absolute;inset:0;pointer-events:none}
+.fiestas .fx i{position:absolute;top:-10px;color:#fff;opacity:.75;animation:nieve linear infinite;font-style:normal}
+@keyframes nieve{to{transform:translateY(260px) rotate(200deg);opacity:0}}
+.fiestas .k{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.fiestas h2{margin:6px 0 8px;font-size:28px;line-height:1.1;font-weight:800}
+.fiestas p{margin:0;font-size:15.5px;line-height:1.5;opacity:.95;max-width:620px}
+.fiestas .fm{margin-top:12px;font-size:13.5px;font-weight:700;opacity:.9}
+.fiestas .x{position:absolute;top:12px;right:12px;background:#ffffff26;border:0;color:#fff;border-radius:99px;width:30px;height:30px;font-size:16px;cursor:pointer;z-index:2}
+.fiestas .fb{position:relative;display:flex;align-items:center;gap:14px}
+.fiestas .ft{flex:1;min-width:0}
+.fiestas .manoest{flex:none;width:170px;height:auto;margin:-6px -4px -14px 0;filter:drop-shadow(0 6px 14px #2a144a55)}
+.fiestas .me-star{animation:meFlota 4s ease-in-out infinite;transform-origin:84px 58px}
+.fiestas .me-glow{animation:meBrillo 2.6s ease-in-out infinite;transform-origin:84px 58px}
+.fiestas .me-tw{animation:meTw 2.2s ease-in-out infinite;transform-origin:42px 28px}
+.fiestas .me-tw2{animation:meTw 2.8s ease-in-out .9s infinite;transform-origin:130px 36px}
+@keyframes meFlota{50%{transform:translateY(-5px)}}
+@keyframes meBrillo{50%{transform:scale(1.12);opacity:.75}}
+@keyframes meTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@media (max-width:560px){.fiestas .fb{flex-direction:column-reverse;align-items:flex-start}.fiestas .manoest{width:130px;align-self:center;margin:-4px 0 -6px}}
 .novbar{position:relative;overflow:hidden;margin:0 0 14px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#DA5E2E,#E8893F 55%,#6A4996);box-shadow:0 10px 26px #DA5E2E40;animation:novIn .5s ease}
 @keyframes novIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .novbar .nh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
@@ -341,7 +352,7 @@ nav.tab button.on{color:var(--acc)}
     <button class="btn full" style="margin-top:18px" id="lgBtn">Entrar</button>
     <div class="note" id="lgMsg"></div>
     <a href="https://www.cirugiademanosalta.com" target="_blank" rel="noopener" style="display:block;margin-top:26px;font-size:13px;color:var(--mut);text-decoration:none">Una iniciativa de <b style="color:var(--tx)">Dr. Fernando Juarez Cesca</b><br><span style="color:var(--acc2);font-weight:700">cirugiademanosalta.com ↗</span></a>
-    <div class="note" style="margin-top:14px;opacity:.6">Versión 19</div>
+    <div class="note" style="margin-top:14px;opacity:.6">Versión 20</div>
   </div>
 </div>
 
@@ -362,10 +373,9 @@ nav.tab button.on{color:var(--acc)}
 
   <!-- ATENEO -->
   <section class="view on" id="v-casos">
-    <button class="sharebtn" id="btnShare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartí esta app</button>
     <div id="avisoBar"></div>
+    <div id="fiestasBar"></div>
     <div id="novBar"></div>
-    <div id="invTop"></div>
     <div class="hero" id="hero"></div>
     <div id="pastStrip"></div>
     <div class="row" style="justify-content:space-between">
@@ -388,7 +398,7 @@ nav.tab button.on{color:var(--acc)}
           <a href="mailto:cirugiademanosalta@gmail.com"><img src="data:image/png;base64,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" alt=""><span>cirugiademanosalta@gmail.com</span></a>
         </div></div>
     </div>
-    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 19</div>
+    <div class="note" style="text-align:center;opacity:.55;margin:4px 0 84px">Ateneos Grupo M.A.No · Versión 20</div>
   </section>
 
   <!-- FECHAS -->
@@ -804,46 +814,10 @@ async function reload(){
 }
 
 /* ---------- render ---------- */
-function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); renderNovedades(); renderInvTop(); renderHero(); renderPastStrip(); renderSel(); renderCases(); renderDocs(); renderPart(); renderFechas(); renderBiblio(); renderQuick(); runLocal(); }
+function renderAll(){ if (curTab === "admin") renderAdmin(); renderAvisos(); renderFiestas(); renderNovedades(); renderHero(); renderPastStrip(); renderSel(); renderCases(); renderDocs(); renderPart(); renderFechas(); renderBiblio(); renderQuick(); runLocal(); }
 const ST = { confirmado: ["c","Confirmado"], propuesto: ["p","A confirmar"], suspendido: ["s","Suspendido"], realizado: ["r","✓ Realizado"] };
 const realizado = a => a && a.estado !== "suspendido" && Date.now() >= atDate(a).getTime() + VIVO_MIN * 6e4;
 const estadoVis = a => realizado(a) ? "realizado" : a.estado;
-/* ---------- invitaciones (imagen por fecha de ateneo, archivos en invitaciones/) ---------- */
-const INVITACIONES = {
-  "2026-12-17": { cuadrada: "invitaciones/2026-12-17-cuadrada.jpg", historia: "invitaciones/2026-12-17-historia.jpg", nombre: "invitacion-ateneo-17-dic" }
-};
-const invFiles = {};
-function invActiva(){
-  const now = Date.now();
-  return Object.keys(INVITACIONES).sort().find(f => now < new Date(f + "T23:59:00-03:00").getTime()) || null;
-}
-function renderInvTop(){
-  const el = $("#invTop"); if (!el) return;
-  const f = invActiva();
-  if (el.dataset.f === (f || "")) return;
-  el.dataset.f = f || ""; el.innerHTML = f ? invBlock(f) : "";
-}
-function invBlock(f){
-  const inv = INVITACIONES[f]; if (!inv) return "";
-  if (!invFiles[f]) invFiles[f] = fetch(inv.cuadrada).then(r => r.blob()).then(b => new File([b], inv.nombre + ".jpg", { type: b.type || "image/jpeg" })).catch(() => null);
-  return `<div class="inv top"><small>Invitación · ${fmtLong(f)}</small>
-    <a href="${inv.cuadrada}" target="_blank" rel="noopener"><img src="${inv.cuadrada}" alt="Invitación al ateneo del ${fmtLong(f)}" loading="lazy"></a>
-    <div class="btns"><button class="btn sm" data-invshare="${f}">Compartir</button>
-      <a class="btn sec sm" href="${inv.cuadrada}" download="${inv.nombre}.jpg">Descargar</a>
-      <a class="btn sec sm" href="${inv.historia}" download="${inv.nombre}-historia.jpg">Para historias</a></div></div>`;
-}
-document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-invshare]"); if (!b) return;
-  const f = b.dataset.invshare, inv = INVITACIONES[f], a = getAt(f);
-  const text = `Ateneo Grupo M.A.No · ${fmtLong(f)}${a?.hora ? " · " + a.hora + " h" : ""}${a?.meet ? "\n" + a.meet : ""}`;
-  const file = await Promise.race([invFiles[f], new Promise(r => setTimeout(() => r(null), 300))]);
-  try {
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    if (navigator.share) { await navigator.share({ title: "Invitación al ateneo", text, url: new URL(inv.cuadrada, location.href).href }); return; }
-  } catch(err){ if (err && err.name === "AbortError") return; }
-  const l = document.createElement("a"); l.href = inv.cuadrada; l.download = inv.nombre + ".jpg"; document.body.appendChild(l); l.click(); l.remove(); toast("Imagen descargada");
-});
-
 function renderHero(){
   const a = curAteneo ? getAt(curAteneo) : null;
   if (!a) {
@@ -929,6 +903,20 @@ function novedad(c){
   if (String(c.creado) > v && !esMio(c)) return "nuevo";
   if (DB.comentarios.some(m => m.casoId === c.id && String(m.creado) > v && !esMio(m))) return "coment";
   return "";
+}
+function renderFiestas(){
+  const el = $("#fiestasBar"); if (!el) return;
+  const d = new Date(), y = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear();
+  const desde = new Date(y, 11, 15), hasta = new Date(y + 1, 0, 7);
+  const key = "ateneo_fiestas_" + y;
+  if (d < desde || d >= hasta || store.get(key, false)) { el.innerHTML = ""; return; }
+  const copos = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;font-size:${8 + (i % 4) * 3}px;animation-duration:${6 + (i % 5) * 1.6}s;animation-delay:${-(i * 0.9)}s">${i % 3 ? "✦" : "❄"}</i>`).join("");
+  el.innerHTML = `<div class="fiestas"><div class="fx">${copos}</div><button class="x" id="fiestasX" aria-label="Cerrar">✕</button>
+    <div class="fb"><div class="ft"><div class="k">Grupo M.A.No · ${y}</div>
+    <h2>¡Felices Fiestas!</h2>
+    <p>Gracias a todos por este año de ateneos, casos compartidos y aprendizaje en equipo. Les deseamos una muy feliz Navidad y un ${y + 1} lleno de salud, proyectos y buenos momentos junto a los suyos.</p>
+    <div class="fm">Dr. Fernando Juarez Cesca y todo el Grupo M.A.No</div></div><svg class="manoest" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="meF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".45" stop-color="#F6B04A" stop-opacity=".4"/><stop offset="1" stop-color="#F6B04A" stop-opacity="0"/></radialGradient><linearGradient id="meS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8DE"/><stop offset=".55" stop-color="#FFC857"/><stop offset="1" stop-color="#F08A2E"/></linearGradient><linearGradient id="meH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7D8F5"/></linearGradient></defs><g class="me-star"><circle cx="84" cy="58" r="44" fill="url(#meF)" class="me-glow"/><polygon points="84.0,39.0 88.7,51.5 102.1,52.1 91.6,60.5 95.2,73.4 84.0,66.0 72.8,73.4 76.4,60.5 65.9,52.1 79.3,51.5" fill="url(#meS)" stroke="#FFF3C9" stroke-width="1.4" stroke-linejoin="round"/></g><path class="me-tw" d="M40 26 l2.2 -5.5 l2.2 5.5 l5.5 2.2 l-5.5 2.2 l-2.2 5.5 l-2.2 -5.5 l-5.5 -2.2z" fill="#FFF3C9"/><path class="me-tw2" d="M128 34 l1.6 -4 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6z" fill="#FFF3C9"/><g fill="url(#meH)"><path d="M56 150 L57 122 C43 115 30 102 29 90 C28.5 83 37 81 40.5 87 C46 97 56 104 72 106 C88 108 104 104 116 96 L134 88 C138 102 120 120 98 126 L96 150 Z"/><rect x="97.8" y="76" width="12.4" height="30" rx="6.2" transform="rotate(-20 104 106)"/><rect x="107.8" y="67" width="12.4" height="33" rx="6.2" transform="rotate(-14 114 100)"/><rect x="116.8" y="62" width="12.4" height="31" rx="6.2" transform="rotate(-6 123 93)"/><rect x="123.8" y="62" width="12.4" height="24" rx="6.2" transform="rotate(4 130 86)"/><rect x="24" y="74" width="13" height="30" rx="6.5" transform="rotate(-28 30 100)"/></g><g stroke="#CDB6E6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M44 96 C50 103 58 107 66 108"/></g></svg></div></div>`;
+  $("#fiestasX").onclick = () => { store.set(key, true); renderFiestas(); };
 }
 function renderNovedades(){
   const el = $("#novBar"); if (!el) return;
@@ -1528,20 +1516,6 @@ let msgTipo = "Consulta";
 function openMsg(){ $("#msgTx").value = ""; $("#msgCt").value = store.get("ateneo_contacto", ""); openSheet("#shMsg"); }
 window.openMsg = openMsg;
 $("#btnMsg").onclick = openMsg;
-const APP_URL = "https://ateneos.cirugiademanosalta.com";
-const APP_INVITE = "El grupo M.A.No. te invita a sus ateneos de cirugía de mano, todos los jueves a las 19:30 por Google Meet. Podés inscribirte y seguir todo desde nuestra app de ateneos: fechas, casos, artículos y el link a cada Google Meet. Descargala acá: " + APP_URL + "\nAbrí el link y tocá «Agregar a pantalla de inicio».";
-async function shareApp(){
-  if (navigator.share) {
-    try { await navigator.share({ title: "Ateneos Grupo M.A.No", text: APP_INVITE }); return; }
-    catch(e){ if (e && e.name === "AbortError") return; }
-  }
-  try { await navigator.clipboard.writeText(APP_INVITE); toast("Invitación copiada: pegala en WhatsApp o en un mail"); return; } catch(_){}
-  const ta = document.createElement("textarea"); ta.value = APP_INVITE; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch(_){} ta.remove();
-  if (ok) toast("Invitación copiada: pegala en WhatsApp o en un mail");
-  else location.href = "https://wa.me/?text=" + encodeURIComponent(APP_INVITE);
-}
-$("#btnShare").onclick = shareApp;
 $("#msgTipo").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; msgTipo = b.dataset.t; $$("#msgTipo .chip").forEach(x => x.classList.toggle("on", x === b)); };
 $("#msgSend").onclick = async () => {
   const texto = $("#msgTx").value.trim(), contacto = $("#msgCt").value.trim();
